@@ -1,0 +1,19 @@
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: vott-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      # Default is fine for local development only. Override POSTGRES_PASSWORD
+      # (and DATABASE_URL) with a strong secret before exposing this anywhere.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-vott}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
